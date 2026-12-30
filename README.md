@@ -1,13 +1,17 @@
 # Mohammad Anas Ahmed Rizwan — Research & Engineering Portfolio
 
-Live portfolio: **[anassmo7.github.io](https://anassmo7.github.io/)**
+Live website: [anassmo7.github.io](https://anassmo7.github.io/)
 
-This responsive portfolio presents my maritime research, mechanical engineering experience, technical skills, selected projects, education, and professional contact links.
+Design studio: [anassmo7.github.io/designs.html](https://anassmo7.github.io/designs.html)
 
-## Maintain the website
+## Website files
 
-- `index.html` contains the responsive portfolio and navigation.
-- `assets/Mohammad_Anas_Ahmed_Rizwan_CV.pdf` is the publicly downloadable résumé supplied in December 2026. Replace this file with an updated public CV when needed.
-- GitHub Pages publishes the site from the root of the `main` branch.
+- `index.html`: homepage, about, skills, research, featured design work, calculation capabilities, videos, experience, education and contact.
+- `designs.html`: complete 32-project gallery with original CAD and simulation images and documented GrabCAD links.
+- `portfolio.css`: responsive styles, dark/light themes and motion preferences.
+- `portfolio.js`: accessible menu, theme persistence, search, filtering, pagination, gallery details, keyboard navigation and scroll progress.
+- `assets/designs/`: 32 locally hosted compressed source-portfolio images.
+- `assets/Mohammad_Anas_Ahmed_Rizwan_CV.pdf`: exact publicly downloadable CV.
+- `assets/ais-trajectories.png`: original project visual from the public AIS repository.
 
-The portfolio uses an original visual design. The selected repository links are to public personal work.
+The website is automatically deployed through GitHub Pages from the main branch. Calculation-report appendices are not included as public downloads.
