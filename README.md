@@ -1,19 +1,13 @@
-# Personal Portfolio - GitHub Pages
+# Mohammad Anas Ahmed Rizwan — Research & Engineering Portfolio
 
-This is a responsive, single-page portfolio website for Mohammad Anas Ahmed Rizwan.
+Live portfolio: **[anassmo7.github.io](https://anassmo7.github.io/)**
 
-## Publish it on GitHub Pages
+This responsive portfolio presents my maritime research, mechanical engineering experience, technical skills, selected projects, education, and professional contact links.
 
-1. Sign into GitHub and create a **public** repository named `anassmo7.github.io` (if your GitHub username is `anassmo7`).
-2. Upload the `index.html` file from this folder to the repository root.
-3. In GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-5. In a few minutes, your site will be available at `https://anassmo7.github.io/`.
+## Maintain the website
 
-## Before publishing
+- `index.html` contains the responsive portfolio and navigation.
+- `assets/Mohammad_Anas_Ahmed_Rizwan_CV.pdf` is the publicly downloadable résumé supplied in December 2026. Replace this file with an updated public CV when needed.
+- GitHub Pages publishes the site from the root of the `main` branch.
 
-- Replace or remove any text you would not like to show publicly.
-- Add a `assets/cv.pdf` file and a CV button if you want your CV downloadable.
-- Add image files and links to detailed GitHub repositories as each project becomes ready.
-
-The site does not copy the reference site's source or branding. It uses an original layout and portfolio content.
+The portfolio uses an original visual design. The selected repository links are to public personal work.
