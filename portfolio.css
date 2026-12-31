@@ -27,3 +27,6 @@ header{background:var(--header)}.nav{gap:16px}.links{gap:16px}.theme-toggle{heig
 
 /* Full-size research illustrations: preserve technical visuals without cropping. */
 .project-illustration{aspect-ratio:16/9;min-height:0;max-height:none;display:block;background:var(--soft);padding:8px}.project-illustration img{width:100%;height:100%;max-height:none;object-fit:contain}.project-illustration:focus-visible{outline-offset:-4px}
+
+/* Group the three illustrated research examples into a balanced row. */
+@media(min-width:721px){.project-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.project-grid>.project{grid-column:span 3}.project-grid>.project.feature{grid-column:1/-1}.project-grid>.project.illustrated{grid-column:span 2}.project-grid>.project:last-child:not(.illustrated):not(.feature){grid-column:1/-1}.project-grid>.project.illustrated .project-content{padding:21px}.project-grid>.project.illustrated .project-image{min-height:0}}
