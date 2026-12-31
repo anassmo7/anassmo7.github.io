@@ -30,3 +30,6 @@ header{background:var(--header)}.nav{gap:16px}.links{gap:16px}.theme-toggle{heig
 
 /* Group the three illustrated research examples into a balanced row. */
 @media(min-width:721px){.project-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.project-grid>.project{grid-column:span 3}.project-grid>.project.feature{grid-column:1/-1}.project-grid>.project.illustrated{grid-column:span 2}.project-grid>.project:last-child:not(.illustrated):not(.feature){grid-column:1/-1}.project-grid>.project.illustrated .project-content{padding:21px}.project-grid>.project.illustrated .project-image{min-height:0}}
+
+/* Model previews use the original published GrabCAD thumbnails where local renders aren't available. */
+.source-label{font-size:12px;color:var(--muted)}.visual-open.preview-unavailable,.preview-image.preview-unavailable{display:grid;place-items:center;background:var(--soft);color:var(--blue)}.preview-unavailable img{display:none}.preview-unavailable::before{content:'Preview on GrabCAD';font-size:14px;font-weight:700}.dialog-content.dialog-preview-unavailable{grid-template-columns:1fr}.dialog-content>img[hidden]{display:none!important}

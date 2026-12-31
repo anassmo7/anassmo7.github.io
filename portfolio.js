@@ -40,6 +40,11 @@
     const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-in');reveal.unobserve(e.target)}}),{threshold:.12});
     document.querySelectorAll('.preview-card,.analysis-card,.project,.role').forEach(e=>reveal.observe(e));
   }
+  document.querySelectorAll('img[data-external-preview]').forEach(img=>{
+    const fallback=()=>img.parentElement.classList.add('preview-unavailable');
+    img.addEventListener('error',fallback);
+    if(img.complete&&!img.naturalWidth)fallback();
+  });
   const dataScript=document.getElementById('design-data');
   if(!dataScript)return;
   const data=JSON.parse(dataScript.textContent);
@@ -61,10 +66,12 @@
   search.addEventListener('input',()=>update(true));
   more.addEventListener('click',()=>{const old=limit;limit+=12;update();const first=cards.find(c=>Number(c.dataset.id)===matches[old]?.id);first?.querySelector('button')?.focus({preventScroll:true})});
   document.getElementById('clear-filters').addEventListener('click',()=>{category='All';search.value='';update(true);search.focus()});
+  photo.referrerPolicy='no-referrer';
+  photo.addEventListener('error',()=>{photo.hidden=true;photo.parentElement.classList.add('dialog-preview-unavailable')});
   function showProject(id,from){
     const d=data.find(d=>d.id===Number(id));if(!d)return;
     if(!dialog.open)returnFocus=from||document.activeElement;
-    active=d.id;photo.src=d.image;photo.alt=d.title;title.textContent=d.title;cat.textContent=d.category;
+    active=d.id;photo.hidden=false;photo.parentElement.classList.remove('dialog-preview-unavailable');photo.src=d.image;photo.alt=d.title;title.textContent=d.title;cat.textContent=d.category;
     description.textContent=d.description;model.hidden=!d.link;
     if(d.link)model.href=d.link;else model.removeAttribute('href');
     const seq=matches.some(x=>x.id===d.id)?matches:data,position=seq.findIndex(x=>x.id===d.id);
@@ -84,5 +91,5 @@
   dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
   update();
   const deepLink=location.hash.match(/^#project-(\d+)$/);
-  if(deepLink){const id=Number(deepLink[1]);if(id>limit){limit=Math.ceil(id/12)*12;update()}requestAnimationFrame(()=>showProject(id));}
+  if(deepLink){const id=Number(deepLink[1]),position=data.findIndex(d=>d.id===id);if(position>=limit){limit=Math.ceil((position+1)/12)*12;update()}if(position>=0)requestAnimationFrame(()=>showProject(id));}
 })();
